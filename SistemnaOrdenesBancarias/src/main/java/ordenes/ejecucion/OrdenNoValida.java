@@ -1,6 +1,6 @@
 package ordenes.ejecucion;
 
-public class OrdenNoValida extends RuntimeException {
+public class OrdenNoValida extends Exception {
     public OrdenNoValida(String message) {
         super(message);
     }
