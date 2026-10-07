@@ -13,11 +13,11 @@ public class OrdenDTO {
     private final String ALPHANUMERIC_PATTERN = "^[a-zA-Z0-9]+$";
     private String banco;
     private int sucursal;
-    private int cuenta;
+    private String cuenta;
     private String clave;
     private String tipoOrden;
 
-    public OrdenDTO(String banco, int sucursal, int cuenta, String clave, String tipoOrden) throws OrdenNoValida {
+    public OrdenDTO(String banco, int sucursal, String cuenta, String clave, String tipoOrden) throws OrdenNoValida {
         this.setBanco(banco);
         this.setSucursal(sucursal);
         this.setCuenta(cuenta);
@@ -60,16 +60,14 @@ public class OrdenDTO {
         this.sucursal = sucursal;
     }
 
-    public int getCuenta() {
+    public String getCuenta() {
         return cuenta;
     }
 
-    public void setCuenta(int cuenta) throws OrdenNoValida {
-        if  (sucursal < 1 || sucursal > 9999){
-            throw new OrdenNoValida("la sucursal debe ser un valor entre 1000 y 9999");
+    public void setCuenta(String cuenta) throws OrdenNoValida {
+        if  (!cuenta.matches("[0-9]{5}")){
+            throw new OrdenNoValida("la cuenta debe ser un valor entre 1000 y 9999");
         }
-        S
-        if ()
         this.cuenta = cuenta;
     }
 
