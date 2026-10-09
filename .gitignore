@@ -1,0 +1,65 @@
+# ==========================================
+# Java build output (Maven + Gradle)
+# ==========================================
+target/
+build/
+out/
+*.class
+
+# Gradle project-local cache and generated state
+.gradle/
+
+# Maven generated files
+.flattened-pom.xml
+
+# ==========================================
+# IntelliJ IDEA
+# ==========================================
+.idea/
+*.iml
+
+# ==========================================
+# Eclipse IDE / Spring Tools (STS, STS4)
+# ==========================================
+.project
+.classpath
+.settings/
+.springBeans
+.sts4-cache/
+.recommenders/
+.metadata/
+bin/
+
+# ==========================================
+# Logs, crash dumps, and temporary files
+# ==========================================
+*.log
+logs/
+hs_err_pid*
+replay_pid*
+
+# ==========================================
+# Local environment files / secrets
+# Keep example templates in Git.
+# ==========================================
+.env
+.env.*
+!.env.example
+
+# ==========================================
+# Operating-system files
+# ==========================================
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ==========================================
+# Editor and temporary swap files
+# ==========================================
+*.swp
+*.swo
+*~
+
+# NOTE: Commit your Maven/Gradle wrapper files when using them:
+#   mvnw, mvnw.cmd, .mvn/wrapper/
+#   gradlew, gradlew.bat, gradle/wrapper/
