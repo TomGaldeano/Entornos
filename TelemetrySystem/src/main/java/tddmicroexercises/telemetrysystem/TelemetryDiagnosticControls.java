@@ -11,7 +11,6 @@ public class TelemetryDiagnosticControls
         {
             telemetryClient = new TelemetryClient();
         }
-        
         public String getDiagnosticInfo(){
             return diagnosticInfo;
         }
@@ -22,7 +21,6 @@ public class TelemetryDiagnosticControls
  
         public void checkTransmission() throws Exception
         {
-            diagnosticInfo = "";
 
             telemetryClient.disconnect();
     
