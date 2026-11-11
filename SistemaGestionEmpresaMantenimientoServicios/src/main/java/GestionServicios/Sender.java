@@ -1,5 +1,7 @@
 package GestionServicios;
 
 public interface Sender {
-    void send(Message msg);
+    void send(String message, String direction);
+    void notify(String message, String direction);
+
 }
