@@ -1,8 +1,8 @@
-# API Reference - Gestión de Usuarios
+# API Reference - Gestión de productos
 
-## Obtener un usuario por ID
+## Obtener un producto por ID
 
-Permite recuperar la información detallada de un usuario específico a partir de su identificador único dentro del sistema.
+Permite recuperar la información detallada de un producto específico a partir de su identificador único dentro del sistema.
 
 * **URL:** `/api/v1/users/{id}`
 * **Método HTTP:** `GET`
@@ -16,13 +16,13 @@ Permite recuperar la información detallada de un usuario específico a partir d
 
 | Nombre | Tipo | Requerido | Descripción |
 | :--- | :--- | :--- | :--- |
-| `id` | `Long` / `String` | **Sí** | Identificador único del usuario (ej. ID de base de datos o UUID). |
+| `id` | `Long` / `String` | **Sí** | Identificador único del producto (ej. ID de base de datos o UUID). |
 
 ### Parámetros de Consulta (Query Parameters)
 
 | Nombre | Tipo | Requerido | Descripción |
 | :--- | :--- | :--- | :--- |
-| `includeDetails` | `Boolean` | No | Si se establece en `true`, incluye información extendida (historial de actividad, roles detallados). Por defecto es `false`. |
+| `includeDetails` | `Boolean` | No | Si se establece en `true`, incluye información extendida (historial de producto, stock y variaciones de precio). Por defecto es `false`. |
 
 ---
 
@@ -30,9 +30,9 @@ Permite recuperar la información detallada de un usuario específico a partir d
 
 | Código | Estado | Descripción |
 | :---: | :--- | :--- |
-| **200** | `OK` | El usuario fue encontrado y los datos se devuelven correctamente. |
+| **200** | `OK` | El producto fue encontrado y los datos se devolvieron correctamente. |
 | **400** | `Bad Request` | El formato del ID proporcionado es inválido o faltan parámetros requeridos. |
-| **404** | `Not Found` | No existe ningún usuario registrado con el ID especificado. |
+| **404** | `Not Found` | No existe ningún producto registrado con el ID especificado. |
 | **500** | `Internal Server Error` | Ocurrió un error inesperado en el servidor al procesar la solicitud. |
 
 ---
