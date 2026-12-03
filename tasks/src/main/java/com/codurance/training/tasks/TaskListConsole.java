@@ -58,9 +58,14 @@ public final class TaskListConsole {
                 taskList.addProject(command.proyecto());
                 break;
             case ADD_TASK:
-                if (!taskList.addTask(command.proyecto(), command.description())) {
-                    out.printf("Could not find a project with the name \"%s\".%n",
-                        command.proyecto().value());
+                if (command.taskId() == null) {
+                    if (!taskList.addTask(command.proyecto(), command.description())) {
+                        out.printf("Could not find a project with the name \"%s\".%n",
+                            command.proyecto().value());
+                    }
+                } else {
+                    reportTaskCreation(taskList.addTask(command.proyecto(), command.taskId(),
+                        command.description()), command.proyecto(), command.taskId());
                 }
                 break;
             case IGNORED_ADD:
@@ -79,6 +84,9 @@ public final class TaskListConsole {
             case HELP:
                 help();
                 break;
+            case INVALID_ID:
+                out.println("Invalid task ID. Use letters and numbers only.");
+                break;
             default:
                 error(command.name());
                 break;
@@ -89,8 +97,8 @@ public final class TaskListConsole {
         for (Proyecto project : taskList.projects()) {
             out.println(project);
             for (Task task : taskList.tasksFor(project)) {
-                out.printf("    [%c] %d: %s%n", (task.isDone() ? 'x' : ' '),
-                    task.getId().value(), task.getDescription());
+                out.printf("    [%c] %s: %s%n", (task.isDone() ? 'x' : ' '),
+                    task.getId(), task.getDescription());
                 if (task.getDeadline() != null) {
                     out.printf("        Deadline: %s%n", task.getDeadline());
                 }
@@ -101,8 +109,8 @@ public final class TaskListConsole {
 
     private void showTasksDueToday() {
         for (Task task : taskList.tasksDueOn(LocalDate.now())) {
-            out.printf("    [%c] %d: %s%n", (task.isDone() ? 'x' : ' '),
-                task.getId().value(), task.getDescription());
+            out.printf("    [%c] %s: %s%n", (task.isDone() ? 'x' : ' '),
+                task.getId(), task.getDescription());
             out.printf("        Deadline: %s%n", task.getDeadline());
         }
     }
@@ -113,12 +121,21 @@ public final class TaskListConsole {
         }
     }
 
+    private void reportTaskCreation(TaskList.AddTaskResult result, Proyecto project, Identificador id) {
+        if (result == TaskList.AddTaskResult.PROJECT_NOT_FOUND) {
+            out.printf("Could not find a project with the name \"%s\".%n", project.value());
+        } else if (result == TaskList.AddTaskResult.ID_ALREADY_EXISTS) {
+            out.printf("A task with an ID of %s already exists.%n", id);
+        }
+    }
+
     private void help() {
         out.println("Commands:");
         out.println("  show");
         out.println("  today");
         out.println("  add project <project name>");
         out.println("  add task <project name> <task description>");
+        out.println("  add task <project name> --id <ID> <task description>");
         out.println("  check <task ID>");
         out.println("  uncheck <task ID>");
         out.println("  deadline <task ID> <yyyy-MM-dd>");

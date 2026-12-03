@@ -24,6 +24,18 @@ public final class TaskList {
         return true;
     }
 
+    public AddTaskResult addTask(Proyecto project, Identificador id, String description) {
+        List<Task> projectTasks = tasks.get(project);
+        if (projectTasks == null) {
+            return AddTaskResult.PROJECT_NOT_FOUND;
+        }
+        if (containsTask(id)) {
+            return AddTaskResult.ID_ALREADY_EXISTS;
+        }
+        projectTasks.add(new Task(id, description, false));
+        return AddTaskResult.ADDED;
+    }
+
     public boolean setDone(Identificador id, boolean done) {
         for (List<Task> projectTasks : tasks.values()) {
             for (Task task : projectTasks) {
@@ -73,6 +85,27 @@ public final class TaskList {
     }
 
     private Identificador nextId() {
-        return Identificador.of(++lastId);
+        Identificador id;
+        do {
+            id = Identificador.of(++lastId);
+        } while (containsTask(id));
+        return id;
+    }
+
+    private boolean containsTask(Identificador id) {
+        for (List<Task> projectTasks : tasks.values()) {
+            for (Task task : projectTasks) {
+                if (task.getId().equals(id)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    public enum AddTaskResult {
+        ADDED,
+        PROJECT_NOT_FOUND,
+        ID_ALREADY_EXISTS
     }
 }

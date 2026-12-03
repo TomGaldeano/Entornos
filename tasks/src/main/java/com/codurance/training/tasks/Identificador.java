@@ -3,21 +3,28 @@ package com.codurance.training.tasks;
 import java.util.Objects;
 
 public final class Identificador {
-    private final long value;
+    private final String value;
 
-    private Identificador(long value) {
+    private Identificador(String value) {
+        if (value == null || !value.matches("[A-Za-z0-9]+")) {
+            throw new IllegalArgumentException("Task IDs must contain only letters and numbers.");
+        }
         this.value = value;
     }
 
     public static Identificador of(long value) {
+        return new Identificador(Long.toString(value));
+    }
+
+    public static Identificador of(String value) {
         return new Identificador(value);
     }
 
     public static Identificador parse(String value) {
-        return of(Long.parseLong(value));
+        return of(value);
     }
 
-    public long value() {
+    public String value() {
         return value;
     }
 
@@ -30,7 +37,7 @@ public final class Identificador {
             return false;
         }
         Identificador identificador = (Identificador) other;
-        return value == identificador.value;
+        return value.equals(identificador.value);
     }
 
     @Override
@@ -40,6 +47,6 @@ public final class Identificador {
 
     @Override
     public String toString() {
-        return Long.toString(value);
+        return value;
     }
 }

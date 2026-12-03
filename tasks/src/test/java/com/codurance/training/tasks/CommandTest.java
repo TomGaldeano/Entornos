@@ -39,6 +39,16 @@ public final class CommandTest {
     }
 
     @Test
+    public void parsesCustomTaskIdAndDescription() {
+        Command command = Command.parse("add task Personal --id taskA12 Buy milk");
+
+        assertEquals(Command.Type.ADD_TASK, command.type());
+        assertEquals(new Proyecto("Personal"), command.proyecto());
+        assertEquals(Identificador.of("taskA12"), command.taskId());
+        assertEquals("Buy milk", command.description());
+    }
+
+    @Test
     public void parsesCheckAndUncheckCommands() {
         Command check = Command.parse("check 12");
         Command uncheck = Command.parse("uncheck 13");
@@ -64,6 +74,13 @@ public final class CommandTest {
 
         assertEquals(Command.Type.UNKNOWN, command.type());
         assertEquals("launch", command.name());
+    }
+
+    @Test
+    public void rejectsInvalidCustomIds() {
+        Command command = Command.parse("add task Personal --id task-1 Buy milk");
+
+        assertEquals(Command.Type.INVALID_ID, command.type());
     }
 
     @Test

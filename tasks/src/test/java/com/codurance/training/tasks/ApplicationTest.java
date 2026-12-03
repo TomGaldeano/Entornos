@@ -88,6 +88,24 @@ public final class ApplicationTest {
         assertFalse(output.contains("Due tomorrow"));
     }
 
+    @Test
+    public void usesCustomIdForTaskAndAcceptsItInTaskCommands() {
+        String output = run("add project Personal", "add task Personal --id abc12 Buy milk",
+            "deadline abc12 2026-12-31", "check abc12", "show", "quit");
+
+        assertTrue(output.contains("    [x] abc12: Buy milk" + lineSeparator()
+            + "        Deadline: 2026-12-31" + lineSeparator()));
+    }
+
+    @Test
+    public void reportsDuplicateAndInvalidCustomIds() {
+        String output = run("add project Personal", "add task Personal --id abc1 First",
+            "add task Personal --id abc1 Duplicate", "add task Personal --id bad-1 Invalid", "quit");
+
+        assertTrue(output.contains("A task with an ID of abc1 already exists."));
+        assertTrue(output.contains("Invalid task ID. Use letters and numbers only."));
+    }
+
     private String run(String... commands) {
         String input = String.join(lineSeparator(), commands) + lineSeparator();
         ByteArrayOutputStream output = new ByteArrayOutputStream();

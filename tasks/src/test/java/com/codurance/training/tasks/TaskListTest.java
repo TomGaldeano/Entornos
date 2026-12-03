@@ -26,6 +26,31 @@ public final class TaskListTest {
     }
 
     @Test
+    public void addsCustomIdsAndRejectsDuplicateIds() {
+        TaskList taskList = new TaskList();
+        Proyecto project = new Proyecto("Personal");
+        taskList.addProject(project);
+
+        assertEquals(TaskList.AddTaskResult.ADDED,
+            taskList.addTask(project, Identificador.of("taskA12"), "Buy milk"));
+        assertEquals(TaskList.AddTaskResult.ID_ALREADY_EXISTS,
+            taskList.addTask(project, Identificador.of("taskA12"), "Walk dog"));
+        assertEquals(Identificador.of("taskA12"), taskList.tasksFor(project).get(0).getId());
+    }
+
+    @Test
+    public void generatedIdsSkipCustomIdsThatWouldOtherwiseCollide() {
+        TaskList taskList = new TaskList();
+        Proyecto project = new Proyecto("Personal");
+        taskList.addProject(project);
+        taskList.addTask(project, Identificador.of("1"), "Custom one");
+
+        assertTrue(taskList.addTask(project, "Generated"));
+
+        assertEquals(Identificador.of("2"), taskList.tasksFor(project).get(1).getId());
+    }
+
+    @Test
     public void rejectsTasksForProjectsThatDoNotExist() {
         TaskList taskList = new TaskList();
 
