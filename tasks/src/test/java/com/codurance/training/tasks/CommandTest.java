@@ -1,5 +1,6 @@
 package com.codurance.training.tasks;
 
+import java.time.LocalDate;
 import org.junit.Test;
 
 import static org.junit.Assert.assertEquals;
@@ -44,6 +45,15 @@ public final class CommandTest {
         assertEquals(Identificador.of(12), check.identificador());
         assertEquals(Command.Type.UNCHECK, uncheck.type());
         assertEquals(Identificador.of(13), uncheck.identificador());
+    }
+
+    @Test
+    public void parsesDeadlineCommand() {
+        Command command = Command.parse("deadline 12 2026-12-31");
+
+        assertEquals(Command.Type.DEADLINE, command.type());
+        assertEquals(Identificador.of(12), command.identificador());
+        assertEquals(LocalDate.of(2026, 12, 31), command.deadline());
     }
 
     @Test

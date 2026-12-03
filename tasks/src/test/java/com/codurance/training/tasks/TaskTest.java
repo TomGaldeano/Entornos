@@ -1,5 +1,6 @@
 package com.codurance.training.tasks;
 
+import java.time.LocalDate;
 import org.junit.Test;
 
 import static org.junit.Assert.assertEquals;
@@ -24,5 +25,17 @@ public final class TaskTest {
         assertTrue(task.isDone());
         task.setDone(false);
         assertFalse(task.isDone());
+    }
+
+    @Test
+    public void deadlineIsOptionalAndCanBeAssigned() {
+        Task task = new Task(Identificador.of(7), "Buy milk", false);
+
+        assertEquals(null, task.getDeadline());
+
+        LocalDate deadline = LocalDate.of(2026, 12, 31);
+        task.setDeadline(deadline);
+
+        assertEquals(deadline, task.getDeadline());
     }
 }

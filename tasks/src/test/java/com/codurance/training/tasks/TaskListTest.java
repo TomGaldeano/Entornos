@@ -1,5 +1,6 @@
 package com.codurance.training.tasks;
 
+import java.time.LocalDate;
 import org.junit.Test;
 
 import java.util.List;
@@ -41,6 +42,19 @@ public final class TaskListTest {
         assertTrue(taskList.setDone(Identificador.of(1), true));
         assertTrue(taskList.tasksFor(project).get(0).isDone());
         assertFalse(taskList.setDone(Identificador.of(99), true));
+    }
+
+    @Test
+    public void assignsDeadlineToTaskAndReportsUnknownIds() {
+        TaskList taskList = new TaskList();
+        Proyecto project = new Proyecto("Personal");
+        taskList.addProject(project);
+        taskList.addTask(project, "Buy milk");
+        LocalDate deadline = LocalDate.of(2026, 12, 31);
+
+        assertTrue(taskList.setDeadline(Identificador.of(1), deadline));
+        assertEquals(deadline, taskList.tasksFor(project).get(0).getDeadline());
+        assertFalse(taskList.setDeadline(Identificador.of(99), deadline));
     }
 
     @Test

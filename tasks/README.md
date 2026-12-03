@@ -4,6 +4,8 @@
 
 `Task` representa una tarea y conserva su identidad, descripción y estado de finalización. `Proyecto` e `Identificador` son objetos de valor: encapsulan el nombre del proyecto y el ID de la tarea, y definen igualdad por su valor.
 
+Las tareas pueden tener un plazo opcional, representado con `LocalDate` y asignado mediante `deadline <ID> <yyyy-MM-dd>`.
+
 ## Separación de responsabilidades
 
 `Command` interpreta las órdenes de texto y las convierte en datos tipados. `TaskList` contiene las operaciones y el estado de proyectos y tareas en memoria. `TaskListConsole` es el adaptador de entrada/salida: lee comandos, delega en `TaskList` y presenta los resultados. El punto de entrada de la aplicación también está en el adaptador de consola.

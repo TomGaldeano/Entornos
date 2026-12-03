@@ -1,5 +1,6 @@
 package com.codurance.training.tasks;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashMap;
@@ -28,6 +29,18 @@ public final class TaskList {
             for (Task task : projectTasks) {
                 if (task.getId().equals(id)) {
                     task.setDone(done);
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    public boolean setDeadline(Identificador id, LocalDate deadline) {
+        for (List<Task> projectTasks : tasks.values()) {
+            for (Task task : projectTasks) {
+                if (task.getId().equals(id)) {
+                    task.setDeadline(deadline);
                     return true;
                 }
             }

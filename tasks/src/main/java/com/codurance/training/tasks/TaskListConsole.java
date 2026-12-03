@@ -67,6 +67,11 @@ public final class TaskListConsole {
             case UNCHECK:
                 setDone(command.identificador(), false);
                 break;
+            case DEADLINE:
+                if (!taskList.setDeadline(command.identificador(), command.deadline())) {
+                    out.printf("Could not find a task with an ID of %s.%n", command.identificador());
+                }
+                break;
             case HELP:
                 help();
                 break;
@@ -82,6 +87,9 @@ public final class TaskListConsole {
             for (Task task : taskList.tasksFor(project)) {
                 out.printf("    [%c] %d: %s%n", (task.isDone() ? 'x' : ' '),
                     task.getId().value(), task.getDescription());
+                if (task.getDeadline() != null) {
+                    out.printf("        Deadline: %s%n", task.getDeadline());
+                }
             }
             out.println();
         }
@@ -100,6 +108,7 @@ public final class TaskListConsole {
         out.println("  add task <project name> <task description>");
         out.println("  check <task ID>");
         out.println("  uncheck <task ID>");
+        out.println("  deadline <task ID> <yyyy-MM-dd>");
         out.println();
     }
 

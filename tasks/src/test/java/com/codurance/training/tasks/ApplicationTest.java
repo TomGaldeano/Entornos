@@ -55,6 +55,22 @@ public final class ApplicationTest {
         assertTrue(output.contains("  add task <project name> <task description>" + lineSeparator()));
     }
 
+    @Test
+    public void assignsAndDisplaysTaskDeadline() {
+        String output = run("add project Personal", "add task Personal Buy milk",
+            "deadline 1 2026-12-31", "show", "quit");
+
+        assertTrue(output.contains("    [ ] 1: Buy milk" + lineSeparator()
+            + "        Deadline: 2026-12-31" + lineSeparator()));
+    }
+
+    @Test
+    public void reportsMissingTaskWhenAssigningDeadline() {
+        String output = run("deadline 99 2026-12-31", "quit");
+
+        assertTrue(output.contains("Could not find a task with an ID of 99."));
+    }
+
     private String run(String... commands) {
         String input = String.join(lineSeparator(), commands) + lineSeparator();
         ByteArrayOutputStream output = new ByteArrayOutputStream();
