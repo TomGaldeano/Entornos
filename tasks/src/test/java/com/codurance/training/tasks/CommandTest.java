@@ -11,9 +11,11 @@ public final class CommandTest {
     public void parsesShowAndHelpCommands() {
         Command show = Command.parse("show");
         Command help = Command.parse("help");
+        Command today = Command.parse("today");
 
         assertEquals(Command.Type.SHOW, show.type());
         assertEquals(Command.Type.HELP, help.type());
+        assertEquals(Command.Type.TODAY, today.type());
     }
 
     @Test

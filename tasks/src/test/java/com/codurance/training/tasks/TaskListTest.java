@@ -58,6 +58,27 @@ public final class TaskListTest {
     }
 
     @Test
+    public void returnsOnlyPendingTasksDueOnTheRequestedDate() {
+        TaskList taskList = new TaskList();
+        Proyecto project = new Proyecto("Personal");
+        LocalDate today = LocalDate.of(2026, 12, 3);
+        taskList.addProject(project);
+        taskList.addTask(project, "Due today");
+        taskList.addTask(project, "Already done");
+        taskList.addTask(project, "Due tomorrow");
+        taskList.addTask(project, "No deadline");
+        taskList.setDeadline(Identificador.of(1), today);
+        taskList.setDeadline(Identificador.of(2), today);
+        taskList.setDone(Identificador.of(2), true);
+        taskList.setDeadline(Identificador.of(3), today.plusDays(1));
+
+        List<Task> dueTasks = taskList.tasksDueOn(today);
+
+        assertEquals(1, dueTasks.size());
+        assertEquals("Due today", dueTasks.get(0).getDescription());
+    }
+
+    @Test
     public void exposesProjectsInInsertionOrder() {
         TaskList taskList = new TaskList();
         taskList.addProject(new Proyecto("Personal"));

@@ -60,6 +60,18 @@ public final class TaskList {
         return Collections.unmodifiableList(new ArrayList<>(projectTasks));
     }
 
+    public List<Task> tasksDueOn(LocalDate date) {
+        List<Task> dueTasks = new ArrayList<>();
+        for (List<Task> projectTasks : tasks.values()) {
+            for (Task task : projectTasks) {
+                if (!task.isDone() && date.equals(task.getDeadline())) {
+                    dueTasks.add(task);
+                }
+            }
+        }
+        return Collections.unmodifiableList(dueTasks);
+    }
+
     private Identificador nextId() {
         return Identificador.of(++lastId);
     }

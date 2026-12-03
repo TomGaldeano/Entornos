@@ -4,6 +4,7 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.PrintWriter;
+import java.time.LocalDate;
 
 public final class TaskListConsole {
     private static final String QUIT = "quit";
@@ -50,6 +51,9 @@ public final class TaskListConsole {
             case SHOW:
                 show();
                 break;
+            case TODAY:
+                showTasksDueToday();
+                break;
             case ADD_PROJECT:
                 taskList.addProject(command.proyecto());
                 break;
@@ -95,6 +99,14 @@ public final class TaskListConsole {
         }
     }
 
+    private void showTasksDueToday() {
+        for (Task task : taskList.tasksDueOn(LocalDate.now())) {
+            out.printf("    [%c] %d: %s%n", (task.isDone() ? 'x' : ' '),
+                task.getId().value(), task.getDescription());
+            out.printf("        Deadline: %s%n", task.getDeadline());
+        }
+    }
+
     private void setDone(Identificador id, boolean done) {
         if (!taskList.setDone(id, done)) {
             out.printf("Could not find a task with an ID of %s.%n", id);
@@ -104,6 +116,7 @@ public final class TaskListConsole {
     private void help() {
         out.println("Commands:");
         out.println("  show");
+        out.println("  today");
         out.println("  add project <project name>");
         out.println("  add task <project name> <task description>");
         out.println("  check <task ID>");

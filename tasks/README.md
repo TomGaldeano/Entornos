@@ -5,6 +5,7 @@
 `Task` representa una tarea y conserva su identidad, descripción y estado de finalización. `Proyecto` e `Identificador` son objetos de valor: encapsulan el nombre del proyecto y el ID de la tarea, y definen igualdad por su valor.
 
 Las tareas pueden tener un plazo opcional, representado con `LocalDate` y asignado mediante `deadline <ID> <yyyy-MM-dd>`.
+El comando `today` muestra las tareas pendientes cuyo plazo coincide con la fecha actual.
 
 ## Separación de responsabilidades
 

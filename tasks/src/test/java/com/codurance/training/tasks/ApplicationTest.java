@@ -5,11 +5,13 @@ import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
 import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
+import java.time.LocalDate;
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
 
 import static java.lang.System.lineSeparator;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
 public final class ApplicationTest {
@@ -69,6 +71,21 @@ public final class ApplicationTest {
         String output = run("deadline 99 2026-12-31", "quit");
 
         assertTrue(output.contains("Could not find a task with an ID of 99."));
+    }
+
+    @Test
+    public void todayShowsOnlyPendingTasksDueToday() {
+        String today = LocalDate.now().toString();
+        String tomorrow = LocalDate.now().plusDays(1).toString();
+        String output = run("add project Personal", "add task Personal Due today",
+            "add task Personal Already done", "add task Personal Due tomorrow",
+            "deadline 1 " + today, "deadline 2 " + today, "check 2",
+            "deadline 3 " + tomorrow, "today", "quit");
+
+        assertTrue(output.contains("    [ ] 1: Due today" + lineSeparator()
+            + "        Deadline: " + today + lineSeparator()));
+        assertFalse(output.contains("Already done"));
+        assertFalse(output.contains("Due tomorrow"));
     }
 
     private String run(String... commands) {

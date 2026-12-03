@@ -28,6 +28,8 @@ final class Command {
                 return new Command(Type.SHOW, name, null, null, null, null);
             case "help":
                 return new Command(Type.HELP, name, null, null, null, null);
+            case "today":
+                return new Command(Type.TODAY, name, null, null, null, null);
             case "check":
                 return new Command(Type.CHECK, name, null, null,
                     Identificador.parse(commandRest[1]), null);
@@ -90,6 +92,7 @@ final class Command {
     enum Type {
         SHOW,
         HELP,
+        TODAY,
         CHECK,
         UNCHECK,
         DEADLINE,
