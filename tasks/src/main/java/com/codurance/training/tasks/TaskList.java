@@ -12,6 +12,7 @@ import java.util.Map;
 public final class TaskList {
     private static final String QUIT = "quit";
 
+    // Primitive obsession: project names are raw strings rather than a project type.
     private final Map<String, List<Task>> tasks = new LinkedHashMap<>();
     private final BufferedReader in;
     private final PrintWriter out;
@@ -45,6 +46,7 @@ public final class TaskList {
     }
 
     private void execute(String commandLine) {
+        // Commands and their arguments are parsed as untyped strings.
         String[] commandRest = commandLine.split(" ", 2);
         String command = commandRest[0];
         switch (command) {
@@ -113,6 +115,7 @@ public final class TaskList {
     }
 
     private void setDone(String idString, boolean done) {
+        // Primitive obsession: task IDs arrive as strings and are parsed separately from Task's long ID.
         int id = Integer.parseInt(idString);
         for (Map.Entry<String, List<Task>> project : tasks.entrySet()) {
             for (Task task : project.getValue()) {
