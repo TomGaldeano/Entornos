@@ -48,6 +48,17 @@ public final class ApplicationTest {
     }
 
     @Test
+    public void deletesTaskAndReportsUnknownIds() {
+        String output = run("add project Personal",
+            "add task Personal --id abc12 Delete me",
+            "add task Personal Keep me", "delete abc12", "delete 99", "show", "quit");
+
+        assertFalse(output.contains("Delete me"));
+        assertTrue(output.contains("Keep me"));
+        assertTrue(output.contains("Could not find a task with an ID of 99."));
+    }
+
+    @Test
     public void reportsMissingProjectsAndTasksAndShowsHelp() {
         String output = run("add task Missing Do something", "check 99", "check 2147483648", "help", "quit");
 

@@ -1,4 +1,4 @@
-# Task List
+   # Task List
 
 ## Decisiones de modelado
 
@@ -7,7 +7,7 @@
 Las tareas pueden tener un plazo opcional, representado con `LocalDate` y asignado mediante `deadline <ID> <yyyy-MM-dd>`.
 El comando `today` muestra las tareas pendientes cuyo plazo coincide con la fecha actual.
 
-Los IDs aceptan letras y números, sin espacios ni caracteres especiales. Para asignar uno al crear una tarea, usa `add task <project> --id <ID> <description>`. Si omites `--id`, se genera un ID secuencial; los IDs duplicados no se admiten. Los comandos `check`, `uncheck` y `deadline` aceptan cualquiera de los dos tipos de ID.
+Los IDs aceptan letras y números, sin espacios ni caracteres especiales. Para asignar uno al crear una tarea, usa `add task <project> --id <ID> <description>`. Si omites `--id`, se genera un ID secuencial; los IDs duplicados no se admiten. Los comandos `check`, `uncheck`, `delete` y `deadline` aceptan cualquiera de los dos tipos de ID. `delete <ID>` elimina permanentemente la tarea indicada.
 
 ## Separación de responsabilidades
 

@@ -76,6 +76,11 @@ public final class TaskListConsole {
             case UNCHECK:
                 setDone(command.identificador(), false);
                 break;
+            case DELETE:
+                if (!taskList.deleteTask(command.identificador())) {
+                    out.printf("Could not find a task with an ID of %s.%n", command.identificador());
+                }
+                break;
             case DEADLINE:
                 if (!taskList.setDeadline(command.identificador(), command.deadline())) {
                     out.printf("Could not find a task with an ID of %s.%n", command.identificador());
@@ -138,6 +143,7 @@ public final class TaskListConsole {
         out.println("  add task <project name> --id <ID> <task description>");
         out.println("  check <task ID>");
         out.println("  uncheck <task ID>");
+        out.println("  delete <task ID>");
         out.println("  deadline <task ID> <yyyy-MM-dd>");
         out.println();
     }

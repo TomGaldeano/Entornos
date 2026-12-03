@@ -3,6 +3,7 @@ package com.codurance.training.tasks;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -41,6 +42,19 @@ public final class TaskList {
             for (Task task : projectTasks) {
                 if (task.getId().equals(id)) {
                     task.setDone(done);
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    public boolean deleteTask(Identificador id) {
+        for (List<Task> projectTasks : tasks.values()) {
+            Iterator<Task> iterator = projectTasks.iterator();
+            while (iterator.hasNext()) {
+                if (iterator.next().getId().equals(id)) {
+                    iterator.remove();
                     return true;
                 }
             }

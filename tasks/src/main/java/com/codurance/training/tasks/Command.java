@@ -37,6 +37,11 @@ final class Command {
                 return commandWithId(Type.CHECK, name, commandRest[1]);
             case "uncheck":
                 return commandWithId(Type.UNCHECK, name, commandRest[1]);
+            case "delete":
+                if (commandRest.length < 2) {
+                    return invalidIdCommand(name);
+                }
+                return commandWithId(Type.DELETE, name, commandRest[1]);
             case "deadline":
                 return parseDeadline(commandRest[1]);
             case "add":
@@ -146,6 +151,7 @@ final class Command {
         TODAY,
         CHECK,
         UNCHECK,
+        DELETE,
         DEADLINE,
         ADD_PROJECT,
         ADD_TASK,

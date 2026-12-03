@@ -70,6 +70,20 @@ public final class TaskListTest {
     }
 
     @Test
+    public void deletesTaskAndReportsUnknownIds() {
+        TaskList taskList = new TaskList();
+        Proyecto project = new Proyecto("Personal");
+        taskList.addProject(project);
+        taskList.addTask(project, "Delete me");
+        taskList.addTask(project, "Keep me");
+
+        assertTrue(taskList.deleteTask(Identificador.of(1)));
+        assertFalse(taskList.deleteTask(Identificador.of(99)));
+        assertEquals(1, taskList.tasksFor(project).size());
+        assertEquals("Keep me", taskList.tasksFor(project).get(0).getDescription());
+    }
+
+    @Test
     public void assignsDeadlineToTaskAndReportsUnknownIds() {
         TaskList taskList = new TaskList();
         Proyecto project = new Proyecto("Personal");

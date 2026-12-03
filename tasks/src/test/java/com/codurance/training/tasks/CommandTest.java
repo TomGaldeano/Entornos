@@ -60,6 +60,14 @@ public final class CommandTest {
     }
 
     @Test
+    public void parsesDeleteCommand() {
+        Command command = Command.parse("delete taskA12");
+
+        assertEquals(Command.Type.DELETE, command.type());
+        assertEquals(Identificador.of("taskA12"), command.identificador());
+    }
+
+    @Test
     public void parsesDeadlineCommand() {
         Command command = Command.parse("deadline 12 2026-12-31");
 
