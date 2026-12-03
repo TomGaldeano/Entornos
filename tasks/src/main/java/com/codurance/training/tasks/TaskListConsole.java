@@ -5,6 +5,9 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.PrintWriter;
 import java.time.LocalDate;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
 
 public final class TaskListConsole {
     private static final String QUIT = "quit";
@@ -49,7 +52,16 @@ public final class TaskListConsole {
         Command command = Command.parse(commandLine);
         switch (command.type()) {
             case SHOW:
-                show();
+                showTasksByProject();
+                break;
+            case VIEW_BY_DATE:
+                showTasksByCreationDate();
+                break;
+            case VIEW_BY_DEADLINE:
+                showTasksByDeadline();
+                break;
+            case VIEW_BY_PROJECT:
+                showTasksByProject();
                 break;
             case TODAY:
                 showTasksDueToday();
@@ -98,17 +110,45 @@ public final class TaskListConsole {
         }
     }
 
-    private void show() {
+    private void showTasksByProject() {
         for (Proyecto project : taskList.projects()) {
             out.println(project);
             for (Task task : taskList.tasksFor(project)) {
-                out.printf("    [%c] %s: %s%n", (task.isDone() ? 'x' : ' '),
-                    task.getId(), task.getDescription());
-                if (task.getDeadline() != null) {
-                    out.printf("        Deadline: %s%n", task.getDeadline());
-                }
+                showTask(task);
             }
             out.println();
+        }
+    }
+
+    private void showTasksByCreationDate() {
+        for (Map.Entry<LocalDate, List<Task>> entry
+                : taskList.tasksByCreationDate().entrySet()) {
+            out.printf("Created: %s%n", entry.getKey());
+            for (Task task : entry.getValue()) {
+                showTask(task);
+            }
+        }
+    }
+
+    private void showTasksByDeadline() {
+        LocalDate previousDeadline = null;
+        boolean firstTask = true;
+        for (Task task : taskList.tasksByDeadline()) {
+            LocalDate deadline = task.getDeadline();
+            if (firstTask || !Objects.equals(previousDeadline, deadline)) {
+                out.printf("Deadline: %s%n", deadline == null ? "No deadline" : deadline);
+                previousDeadline = deadline;
+                firstTask = false;
+            }
+            showTask(task);
+        }
+    }
+
+    private void showTask(Task task) {
+        out.printf("    [%c] %s: %s%n", (task.isDone() ? 'x' : ' '),
+            task.getId(), task.getDescription());
+        if (task.getDeadline() != null) {
+            out.printf("        Deadline: %s%n", task.getDeadline());
         }
     }
 
@@ -136,7 +176,9 @@ public final class TaskListConsole {
 
     private void help() {
         out.println("Commands:");
-        out.println("  show");
+        out.println("  view by date");
+        out.println("  view by deadline");
+        out.println("  view by project");
         out.println("  today");
         out.println("  add project <project name>");
         out.println("  add task <project name> <task description>");

@@ -5,6 +5,7 @@ import java.time.LocalDate;
 public final class Task {
     private final Identificador id;
     private final String description;
+    private final LocalDate creationDate;
     private boolean done;
     private LocalDate deadline;
 
@@ -12,6 +13,7 @@ public final class Task {
         this.id = id;
         this.description = description;
         this.done = done;
+        this.creationDate = LocalDate.now();
     }
 
     public Identificador getId() {
@@ -20,6 +22,10 @@ public final class Task {
 
     public String getDescription() {
         return description;
+    }
+
+    public LocalDate getCreationDate() {
+        return creationDate;
     }
 
     public boolean isDone() {

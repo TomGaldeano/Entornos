@@ -4,6 +4,7 @@ import java.time.LocalDate;
 import org.junit.Test;
 
 import java.util.List;
+import java.util.Map;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
@@ -115,6 +116,39 @@ public final class TaskListTest {
 
         assertEquals(1, dueTasks.size());
         assertEquals("Due today", dueTasks.get(0).getDescription());
+    }
+
+    @Test
+    public void groupsTasksByCreationDate() {
+        TaskList taskList = new TaskList();
+        Proyecto project = new Proyecto("Personal");
+        taskList.addProject(project);
+        taskList.addTask(project, "First");
+        taskList.addTask(project, "Second");
+
+        Map<LocalDate, List<Task>> tasksByDate = taskList.tasksByCreationDate();
+
+        assertEquals(1, tasksByDate.size());
+        assertEquals(LocalDate.now(), tasksByDate.keySet().iterator().next());
+        assertEquals(2, tasksByDate.values().iterator().next().size());
+    }
+
+    @Test
+    public void sortsTasksByDeadlineWithTasksWithoutDeadlineLast() {
+        TaskList taskList = new TaskList();
+        Proyecto project = new Proyecto("Personal");
+        taskList.addProject(project);
+        taskList.addTask(project, "Later");
+        taskList.addTask(project, "No deadline");
+        taskList.addTask(project, "Sooner");
+        taskList.setDeadline(Identificador.of(1), LocalDate.of(2026, 12, 31));
+        taskList.setDeadline(Identificador.of(3), LocalDate.of(2026, 12, 1));
+
+        List<Task> sortedTasks = taskList.tasksByDeadline();
+
+        assertEquals("Sooner", sortedTasks.get(0).getDescription());
+        assertEquals("Later", sortedTasks.get(1).getDescription());
+        assertEquals("No deadline", sortedTasks.get(2).getDescription());
     }
 
     @Test

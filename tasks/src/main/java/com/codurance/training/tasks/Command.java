@@ -29,6 +29,11 @@ final class Command {
         switch (name) {
             case "show":
                 return new Command(Type.SHOW, name, null, null, null, null, null);
+            case "view":
+                if (commandRest.length < 2) {
+                    return new Command(Type.UNKNOWN, name, null, null, null, null, null);
+                }
+                return parseView(commandRest[1]);
             case "help":
                 return new Command(Type.HELP, name, null, null, null, null, null);
             case "today":
@@ -107,6 +112,19 @@ final class Command {
         return new Command(Type.IGNORED_ADD, "add", null, null, null, null, null);
     }
 
+    private static Command parseView(String commandLine) {
+        if (commandLine.equals("by date")) {
+            return new Command(Type.VIEW_BY_DATE, "view", null, null, null, null, null);
+        }
+        if (commandLine.equals("by deadline")) {
+            return new Command(Type.VIEW_BY_DEADLINE, "view", null, null, null, null, null);
+        }
+        if (commandLine.equals("by project")) {
+            return new Command(Type.VIEW_BY_PROJECT, "view", null, null, null, null, null);
+        }
+        return new Command(Type.UNKNOWN, "view", null, null, null, null, null);
+    }
+
     private static Command parseDeadline(String commandLine) {
         String[] idAndDate = commandLine.split(" ", 2);
         Identificador id;
@@ -147,6 +165,9 @@ final class Command {
 
     enum Type {
         SHOW,
+        VIEW_BY_DATE,
+        VIEW_BY_DEADLINE,
+        VIEW_BY_PROJECT,
         HELP,
         TODAY,
         CHECK,

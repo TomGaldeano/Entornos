@@ -9,11 +9,17 @@ import static org.junit.Assert.assertNull;
 public final class CommandTest {
     @Test
     public void parsesShowAndHelpCommands() {
-        Command show = Command.parse("show");
+        Command legacyShow = Command.parse("show");
+        Command show = Command.parse("view by project");
+        Command date = Command.parse("view by date");
+        Command deadline = Command.parse("view by deadline");
         Command help = Command.parse("help");
         Command today = Command.parse("today");
 
-        assertEquals(Command.Type.SHOW, show.type());
+        assertEquals(Command.Type.SHOW, legacyShow.type());
+        assertEquals(Command.Type.VIEW_BY_PROJECT, show.type());
+        assertEquals(Command.Type.VIEW_BY_DATE, date.type());
+        assertEquals(Command.Type.VIEW_BY_DEADLINE, deadline.type());
         assertEquals(Command.Type.HELP, help.type());
         assertEquals(Command.Type.TODAY, today.type());
     }

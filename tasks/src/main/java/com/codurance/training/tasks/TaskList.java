@@ -3,10 +3,12 @@ package com.codurance.training.tasks;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.TreeMap;
 
 public final class TaskList {
     private final Map<Proyecto, List<Task>> tasks = new LinkedHashMap<>();
@@ -96,6 +98,31 @@ public final class TaskList {
             }
         }
         return Collections.unmodifiableList(dueTasks);
+    }
+
+    public Map<LocalDate, List<Task>> tasksByCreationDate() {
+        Map<LocalDate, List<Task>> tasksByDate = new TreeMap<>();
+        for (List<Task> projectTasks : tasks.values()) {
+            for (Task task : projectTasks) {
+                tasksByDate.computeIfAbsent(task.getCreationDate(), date -> new ArrayList<>()).add(task);
+            }
+        }
+
+        Map<LocalDate, List<Task>> result = new LinkedHashMap<>();
+        for (Map.Entry<LocalDate, List<Task>> entry : tasksByDate.entrySet()) {
+            result.put(entry.getKey(), Collections.unmodifiableList(entry.getValue()));
+        }
+        return Collections.unmodifiableMap(result);
+    }
+
+    public List<Task> tasksByDeadline() {
+        List<Task> tasksByDeadline = new ArrayList<>();
+        for (List<Task> projectTasks : tasks.values()) {
+            tasksByDeadline.addAll(projectTasks);
+        }
+        tasksByDeadline.sort(Comparator.comparing(Task::getDeadline,
+            Comparator.nullsLast(Comparator.naturalOrder())));
+        return Collections.unmodifiableList(tasksByDeadline);
     }
 
     private Identificador nextId() {

@@ -39,6 +39,37 @@ public final class ApplicationTest {
     }
 
     @Test
+    public void viewsTasksByCreationDate() {
+        String output = run("add project Personal", "add task Personal Buy milk",
+            "view by date", "quit");
+
+        assertTrue(output.contains("Created: " + LocalDate.now() + lineSeparator()));
+        assertTrue(output.contains("    [ ] 1: Buy milk" + lineSeparator()));
+    }
+
+    @Test
+    public void viewsTasksGroupedByDeadlineInDateOrder() {
+        String output = run("add project Personal", "add task Personal Later",
+            "add task Personal No deadline", "add task Personal Sooner",
+            "deadline 1 2026-12-31", "deadline 3 2026-12-01",
+            "view by deadline", "quit");
+
+        assertTrue(output.indexOf("Deadline: 2026-12-01") < output.indexOf("Sooner"));
+        assertTrue(output.indexOf("Sooner") < output.indexOf("Deadline: 2026-12-31"));
+        assertTrue(output.indexOf("Deadline: 2026-12-31") < output.indexOf("Later"));
+        assertTrue(output.indexOf("Later") < output.indexOf("No deadline"));
+    }
+
+    @Test
+    public void viewsTasksByProjectWithTheNewCommand() {
+        String output = run("add project Personal", "add task Personal Buy milk",
+            "view by project", "quit");
+
+        assertTrue(output.contains("Personal" + lineSeparator()
+            + "    [ ] 1: Buy milk" + lineSeparator()));
+    }
+
+    @Test
     public void checksAndUnchecksTasks() {
         String output = run("add project Personal", "add task Personal Buy milk",
             "add task Personal Walk dog", "check 1", "uncheck 2", "show", "quit");
