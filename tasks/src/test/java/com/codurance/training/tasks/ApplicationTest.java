@@ -61,7 +61,7 @@ public final class ApplicationTest {
         System.setIn(new ByteArrayInputStream(input.getBytes(StandardCharsets.UTF_8)));
         System.setOut(new PrintStream(output));
 
-        new TaskList().run();
+        new TaskListConsole().run();
 
         return new String(output.toByteArray(), StandardCharsets.UTF_8);
     }

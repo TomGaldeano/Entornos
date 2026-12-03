@@ -1,0 +1,11 @@
+# Task List
+
+## Decisiones de modelado
+
+`Task` representa una tarea y conserva su identidad, descripción y estado de finalización. `Proyecto` e `Identificador` son objetos de valor: encapsulan el nombre del proyecto y el ID de la tarea, y definen igualdad por su valor.
+
+## Separación de responsabilidades
+
+`Command` interpreta las órdenes de texto y las convierte en datos tipados. `TaskList` contiene las operaciones y el estado de proyectos y tareas en memoria. `TaskListConsole` es el adaptador de entrada/salida: lee comandos, delega en `TaskList` y presenta los resultados. El punto de entrada de la aplicación también está en el adaptador de consola.
+
+La lógica de tareas no depende de APIs de consola; la infraestructura de consola está concentrada en `TaskListConsole`. El almacenamiento sigue siendo en memoria dentro de `TaskList`, sin repositorio persistente.
