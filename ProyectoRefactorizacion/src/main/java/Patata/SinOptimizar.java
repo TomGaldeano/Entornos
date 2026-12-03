@@ -1,6 +1,5 @@
-package Patata.Boniato;
+package Patata;
 
-import java.util.ArrayList;
 import java.util.List;
 
 public class SinOptimizar {
