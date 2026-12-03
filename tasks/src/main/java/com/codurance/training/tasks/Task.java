@@ -1,18 +1,17 @@
 package com.codurance.training.tasks;
 
 public final class Task {
-    // Primitive obsession: task identity is stored as a raw number, not a dedicated ID type.
-    private final long id;
+    private final Identificador id;
     private final String description;
     private boolean done;
 
-    public Task(long id, String description, boolean done) {
+    public Task(Identificador id, String description, boolean done) {
         this.id = id;
         this.description = description;
         this.done = done;
     }
 
-    public long getId() {
+    public Identificador getId() {
         return id;
     }
 

@@ -47,10 +47,11 @@ public final class ApplicationTest {
 
     @Test
     public void reportsMissingProjectsAndTasksAndShowsHelp() {
-        String output = run("add task Missing Do something", "check 99", "help", "quit");
+        String output = run("add task Missing Do something", "check 99", "check 2147483648", "help", "quit");
 
         assertTrue(output.contains("Could not find a project with the name \"Missing\"."));
         assertTrue(output.contains("Could not find a task with an ID of 99."));
+        assertTrue(output.contains("Could not find a task with an ID of 2147483648."));
         assertTrue(output.contains("  add task <project name> <task description>" + lineSeparator()));
     }
 

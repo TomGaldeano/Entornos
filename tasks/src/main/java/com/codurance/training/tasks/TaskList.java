@@ -12,8 +12,7 @@ import java.util.Map;
 public final class TaskList {
     private static final String QUIT = "quit";
 
-    // Primitive obsession: project names are raw strings rather than a project type.
-    private final Map<String, List<Task>> tasks = new LinkedHashMap<>();
+    private final Map<Proyecto, List<Task>> tasks = new LinkedHashMap<>();
     private final BufferedReader in;
     private final PrintWriter out;
 
@@ -46,86 +45,69 @@ public final class TaskList {
     }
 
     private void execute(String commandLine) {
-        // Commands and their arguments are parsed as untyped strings.
-        String[] commandRest = commandLine.split(" ", 2);
-        String command = commandRest[0];
-        switch (command) {
-            case "show":
+        Command command = Command.parse(commandLine);
+        switch (command.type()) {
+            case SHOW:
                 show();
                 break;
-            case "add":
-                add(commandRest[1]);
+            case ADD_PROJECT:
+                addProject(command.proyecto());
                 break;
-            case "check":
-                check(commandRest[1]);
+            case ADD_TASK:
+                addTask(command.proyecto(), command.description());
                 break;
-            case "uncheck":
-                uncheck(commandRest[1]);
+            case IGNORED_ADD:
                 break;
-            case "help":
+            case CHECK:
+                setDone(command.identificador(), true);
+                break;
+            case UNCHECK:
+                setDone(command.identificador(), false);
+                break;
+            case HELP:
                 help();
                 break;
             default:
-                error(command);
+                error(command.name());
                 break;
         }
     }
 
     private void show() {
-        for (Map.Entry<String, List<Task>> project : tasks.entrySet()) {
+        for (Map.Entry<Proyecto, List<Task>> project : tasks.entrySet()) {
             out.println(project.getKey());
             for (Task task : project.getValue()) {
-                out.printf("    [%c] %d: %s%n", (task.isDone() ? 'x' : ' '), task.getId(), task.getDescription());
+                out.printf("    [%c] %d: %s%n", (task.isDone() ? 'x' : ' '),
+                    task.getId().value(), task.getDescription());
             }
             out.println();
         }
     }
 
-    private void add(String commandLine) {
-        String[] subcommandRest = commandLine.split(" ", 2);
-        String subcommand = subcommandRest[0];
-        if (subcommand.equals("project")) {
-            addProject(subcommandRest[1]);
-        } else if (subcommand.equals("task")) {
-            String[] projectTask = subcommandRest[1].split(" ", 2);
-            addTask(projectTask[0], projectTask[1]);
-        }
+    private void addProject(Proyecto name) {
+        tasks.put(name, new ArrayList<>());
     }
 
-    private void addProject(String name) {
-        tasks.put(name, new ArrayList<Task>());
-    }
-
-    private void addTask(String project, String description) {
+    private void addTask(Proyecto project, String description) {
         List<Task> projectTasks = tasks.get(project);
         if (projectTasks == null) {
-            out.printf("Could not find a project with the name \"%s\".", project);
+            out.printf("Could not find a project with the name \"%s\".", project.value());
             out.println();
             return;
         }
         projectTasks.add(new Task(nextId(), description, false));
     }
 
-    private void check(String idString) {
-        setDone(idString, true);
-    }
-
-    private void uncheck(String idString) {
-        setDone(idString, false);
-    }
-
-    private void setDone(String idString, boolean done) {
-        // Primitive obsession: task IDs arrive as strings and are parsed separately from Task's long ID.
-        int id = Integer.parseInt(idString);
-        for (Map.Entry<String, List<Task>> project : tasks.entrySet()) {
+    private void setDone(Identificador id, boolean done) {
+        for (Map.Entry<Proyecto, List<Task>> project : tasks.entrySet()) {
             for (Task task : project.getValue()) {
-                if (task.getId() == id) {
+                if (task.getId().equals(id)) {
                     task.setDone(done);
                     return;
                 }
             }
         }
-        out.printf("Could not find a task with an ID of %d.", id);
+        out.printf("Could not find a task with an ID of %s.", id);
         out.println();
     }
 
@@ -144,7 +126,8 @@ public final class TaskList {
         out.println();
     }
 
-    private long nextId() {
-        return ++lastId;
+    private Identificador nextId() {
+        return Identificador.of(++lastId);
     }
+
 }
